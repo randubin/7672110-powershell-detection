@@ -1,6 +1,6 @@
 # <Project name> — PowerShell malicious-script detection
 
-Course 7672110 final project · Team: <names, IDs>
+Course 7672110 final project · Student: <name, ID>
 
 ## Results (official test split + your own robustness tests)
 | Model | Clean test F1 | AUC | <shift test 1> | <shift test 2> | ... |

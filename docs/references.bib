@@ -1,0 +1,129 @@
+% ---------------------------------------------------------------------------
+% Course 7672110 final project: example bibliography (BibTeX)
+%
+% Pick 3 detection papers (entries 1-7) for your literature review, at least
+% one from 2021 or later. Entries 8-9 are background reading (obfuscation /
+% deobfuscation), not counted as review papers. The dataset entry is
+% mandatory: cite it in your report and in your repository README.
+%
+% Use as:  \bibliography{references}   (LaTeX)   or import into Zotero/Mendeley.
+% Double-check every entry against the publisher's page before you submit.
+% ---------------------------------------------------------------------------
+
+% ===== Dataset (mandatory citation) ========================================
+
+@misc{meher2025dataset,
+  author       = {Meher, Manish Kumar},
+  title        = {{PowerShell Malware Dataset}},
+  year         = {2025},
+  version      = {1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19634644},
+  howpublished = {\url{https://github.com/mkmeher/powershell-malware-dataset}},
+  note         = {MIT License}
+}
+
+@misc{course7672110starter,
+  author       = {{Course 7672110 staff}},
+  title        = {{Course 7672110 final project: robust detection of malicious PowerShell (starter code and frozen split)}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/randubin/7672110-powershell-detection}}
+}
+
+% ===== Detection papers (choose 3) =========================================
+
+% [1] Character-level CNN / RNN on PowerShell command lines
+@inproceedings{hendler2018detecting,
+  author       = {Hendler, Danny and Kels, Shay and Rubin, Amir},
+  title        = {Detecting Malicious {PowerShell} Commands using Deep Neural Networks},
+  booktitle    = {Proceedings of the 2018 ACM Asia Conference on Computer and Communications Security (ASIACCS)},
+  year         = {2018},
+  eprint       = {1804.04177},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/1804.04177}
+}
+
+% [2] Deep learning on the abstract syntax tree (AST)
+@inproceedings{rusak2018ast,
+  author       = {Rusak, Gili and Al-Dujaili, Abdullah and O'Reilly, Una-May},
+  title        = {{AST}-Based Deep Learning for Detecting Malicious {PowerShell}},
+  booktitle    = {Proceedings of the 2018 ACM SIGSAC Conference on Computer and Communications Security (CCS), Poster},
+  year         = {2018},
+  eprint       = {1810.09230},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/1810.09230}
+}
+
+% [3] AST-subtree deobfuscation + semantic signatures (also: extended journal version, FITEE 2022)
+@inproceedings{li2019effective,
+  author       = {Li, Zhenyuan and Chen, Qi Alfred and Xiong, Chunlin and Chen, Yan and Zhu, Tiantian and Yang, Hai},
+  title        = {Effective and Light-Weight Deobfuscation and Semantic-Aware Attack Detection for {PowerShell} Scripts},
+  booktitle    = {Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security (CCS)},
+  pages        = {1831--1847},
+  year         = {2019},
+  doi          = {10.1145/3319535.3363187}
+}
+
+% [4] Contextual embeddings over AMSI buffers (arXiv title: "Detecting Malicious PowerShell Scripts Using Contextual Embeddings")
+@inproceedings{hendler2020amsi,
+  author       = {Hendler, Danny and Kels, Shay and Rubin, Amir},
+  title        = {{AMSI}-Based Detection of Malicious {PowerShell} Code Using Contextual Embeddings},
+  booktitle    = {Proceedings of the 15th ACM Asia Conference on Computer and Communications Security (ASIA CCS)},
+  pages        = {679--693},
+  year         = {2020},
+  doi          = {10.1145/3320269.3384742}
+}
+
+% [5] Hybrid features (characters, functions, tokens, AST nodes) + Random Forest; data: github.com/das-lab/mpsd
+@article{fang2021hybrid,
+  author       = {Fang, Yong and Zhou, Xiangyu and Huang, Cheng},
+  title        = {Effective method for detecting malicious {PowerShell} scripts based on hybrid features},
+  journal      = {Neurocomputing},
+  volume       = {448},
+  pages        = {30--39},
+  year         = {2021}
+}
+
+% [6] Stacked denoising auto-encoder
+@article{alahmadi2022mpsautodetect,
+  author       = {Alahmadi, Amal and Alkhraan, Norah and BinSaeedan, Wojdan},
+  title        = {{MPSAutodetect}: A Malicious {PowerShell} Script Detection Model Based on Stacked Denoising Auto-Encoder},
+  journal      = {Computers \& Security},
+  volume       = {116},
+  pages        = {102658},
+  year         = {2022}
+}
+
+% [7] Obfuscation-type prediction -> static deobfuscation -> behaviour profiling (open access)
+@article{tsai2023powerdp,
+  author       = {Tsai, Meng-Han and Lin, Chia-Ching and He, Zheng-Gang and Yang, Wei-Chieh and Lei, Chin-Laung},
+  title        = {{PowerDP}: De-Obfuscating and Profiling Malicious {PowerShell} Commands With Multi-Label Classifiers},
+  journal      = {IEEE Access},
+  volume       = {11},
+  pages        = {256--270},
+  year         = {2023},
+  doi          = {10.1109/ACCESS.2022.3232505}
+}
+
+% ===== Background reading (not counted as review papers) ===================
+
+% [8] Instruction-level dynamic deobfuscation
+@misc{li2024powerpeeler,
+  author       = {Li, Ruijie and Zhang, Chenyang and Chai, Huajun and Ying, Lingyun and Duan, Haixin and Tao, Jun},
+  title        = {{PowerPeeler}: A Precise and General Dynamic Deobfuscation Method for {PowerShell} Scripts},
+  year         = {2024},
+  eprint       = {2406.04027},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  note         = {To appear in ACM CCS 2024 (per the authors)},
+  url          = {https://arxiv.org/abs/2406.04027}
+}
+
+% [9] Obfuscation detection with AST-derived features
+@misc{bohannon2017revoke,
+  author       = {Bohannon, Daniel and Holmes, Lee},
+  title        = {Revoke-Obfuscation: {PowerShell} Obfuscation Detection Using Science},
+  howpublished = {Black Hat USA},
+  year         = {2017},
+  url          = {https://github.com/danielbohannon/Revoke-Obfuscation}
+}

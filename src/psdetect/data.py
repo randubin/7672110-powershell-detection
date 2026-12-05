@@ -1,39 +1,83 @@
-"""Load the raw dataset into a DataFrame and apply the official frozen split.
+"""Load the dataset into a pandas DataFrame with the official frozen split.
 
     from psdetect.data import load_dataset
-    df = load_dataset()            # all samples, with split column
+    df = load_dataset()                 # train + val + test, column `split`
     train = df[df.split == "train"]
+
+Two sources, picked automatically:
+  1. "lfs" (default): data/splits/{train,val,test}.zip, stored in this repo with Git LFS.
+     Password-protected (password: infected) so antivirus does not quarantine the clone
+     and nobody runs a script by accident. Files are read in memory, never extracted to disk.
+  2. "raw": data/raw/{benign,malicious}/ from scripts/download_data.py (upstream copy).
+
+WARNING: the malicious samples are real malware. Work inside a virtual machine and never execute them.
 """
 from __future__ import annotations
 import hashlib
+import zipfile
 from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
-SPLIT = ROOT / "data" / "splits" / "split_v1.csv"
+SPLITS_DIR = ROOT / "data" / "splits"
+SPLIT = SPLITS_DIR / "split_v1.csv"
+ZIP_PASSWORD = b"infected"
+SPLITS = ("train", "val", "test")
+LABELS = {"benign": 0, "malicious": 1}
+
+
+def _row(file: str, b: bytes) -> dict:
+    return {
+        "sha256": hashlib.sha256(b).hexdigest(),
+        "file": file,                                   # e.g. "malicious/d_Mal_12.ps1"
+        "label": LABELS[file.split("/")[0]],
+        "n_bytes": len(b),
+        "text": b.decode("utf-8-sig", errors="replace"),
+    }
+
+
+def _is_lfs_pointer(p: Path) -> bool:
+    return p.stat().st_size < 1024 and p.read_bytes().startswith(b"version https://git-lfs")
+
+
+def read_lfs(splits=SPLITS, splits_dir: Path = SPLITS_DIR) -> pd.DataFrame:
+    rows = []
+    for s in splits:
+        p = splits_dir / f"{s}.zip"
+        if not p.exists():
+            raise FileNotFoundError(f"{p} missing")
+        if _is_lfs_pointer(p):
+            raise RuntimeError(
+                f"{p.name} is a Git LFS pointer, not data. Run:  git lfs install && git lfs pull\n"
+                "or use the upstream copy:  python scripts/download_data.py  and load_dataset(source='raw')")
+        with zipfile.ZipFile(p) as z:
+            for info in z.infolist():
+                if info.is_dir() or not info.filename.endswith(".ps1"):
+                    continue
+                rel = info.filename.split("/", 1)[1]    # strip "<split>/"
+                r = _row(rel, z.read(info, pwd=ZIP_PASSWORD))
+                r["split"] = s
+                rows.append(r)
+    return pd.DataFrame(rows)
+
 
 def read_raw(raw_dir: Path = RAW) -> pd.DataFrame:
     rows = []
-    for label_name, label in (("benign", 0), ("malicious", 1)):
-        d = raw_dir / label_name
+    for name in LABELS:
+        d = raw_dir / name
         if not d.is_dir():
             raise FileNotFoundError(f"{d} missing - run: python scripts/download_data.py")
-        for p in sorted(d.glob("*.ps1")):
-            b = p.read_bytes()
-            rows.append({
-                "sha256": hashlib.sha256(b).hexdigest(),
-                "file": f"{label_name}/{p.name}",
-                "label": label,
-                "n_bytes": len(b),
-                "text": b.decode("utf-8-sig", errors="replace"),
-            })
+        rows += [_row(f"{name}/{p.name}", p.read_bytes()) for p in sorted(d.glob("*.ps1"))]
     return pd.DataFrame(rows)
 
-def load_dataset(raw_dir: Path = RAW, split_file: Path = SPLIT, drop_excluded: bool = True) -> pd.DataFrame:
-    df = read_raw(raw_dir)
-    sp = pd.read_csv(split_file)
-    df = df.merge(sp[["file", "split"]], on="file", how="left")
-    if drop_excluded:
-        df = df[df.split.isin(["train", "val", "test"])].reset_index(drop=True)
-    return df
+
+def load_dataset(source: str = "auto", splits=SPLITS) -> pd.DataFrame:
+    """source: "auto" (LFS zips if present, else raw), "lfs" or "raw"."""
+    if source == "auto":
+        source = "lfs" if all((SPLITS_DIR / f"{s}.zip").exists() and not _is_lfs_pointer(SPLITS_DIR / f"{s}.zip")
+                              for s in splits) else "raw"
+    if source == "lfs":
+        return read_lfs(splits).sort_values("file").reset_index(drop=True)
+    df = read_raw().merge(pd.read_csv(SPLIT)[["file", "split"]], on="file", how="left")
+    return df[df.split.isin(splits)].sort_values("file").reset_index(drop=True)

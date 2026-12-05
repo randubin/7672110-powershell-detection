@@ -20,5 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The dataset itself is NOT part of this repository. It is downloaded from
-https://github.com/mkmeher/powershell-malware-dataset (MIT, (c) 2025 Manish Kumar Meher).
+This license covers the course code. The dataset archives in data/splits/ are
+re-packaged from https://github.com/mkmeher/powershell-malware-dataset
+((c) 2025 Manish Kumar Meher, MIT) - see data/splits/LICENSE-DATASET.

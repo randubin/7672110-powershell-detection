@@ -46,6 +46,7 @@ into `data/raw/`; then use `load_dataset(source="raw")`. Both sources give ident
 | `scripts/download_data.py` | Fallback: downloads and verifies the upstream raw dataset |
 | `scripts/check_dataset.py` | Verifies every sample (file + SHA-256) against the official split |
 | `src/psdetect/data.py` | `load_dataset()` → pandas DataFrame with the official split |
+| `templates/report_ieee/` | **Report template**: IEEE conference paper (LaTeX, `IEEEtran`) for Overleaf, all required sections |
 | `docs/references.bib` | Example bibliography (BibTeX): recommended papers + mandatory dataset citation |
 | `data/splits/split_v1.csv` | Official split manifest: file, SHA-256, label, split (70/15/15, stratified; 1 empty file and 7 duplicates excluded) |
 | `baselines/baseline_tfidf.py` | Char n-gram TF-IDF + logistic regression baseline |

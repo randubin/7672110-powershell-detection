@@ -21,7 +21,8 @@ python evaluate.py       # -> results/*.json, figures/
 - `predict.py` — required inference interface (see course template)
 - `models/` — trained model files (use Git LFS if > 50 MB)
 - `notebooks/` — data exploration
-- `report/report.pdf`, `presentation/slides.pdf`
+- `report/` — final LaTeX sources (IEEE format: `main.tex`, `references.bib`, `figures/`) + `report.pdf`; Overleaf read-only link: <link>
+- `presentation/slides.pdf`
 
 ## Credits
 Dataset: M. K. Meher, *PowerShell Malware Dataset* (2025),

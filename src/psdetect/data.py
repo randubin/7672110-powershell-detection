@@ -75,8 +75,13 @@ def read_raw(raw_dir: Path = RAW) -> pd.DataFrame:
 def load_dataset(source: str = "auto", splits=SPLITS) -> pd.DataFrame:
     """source: "auto" (LFS zips if present, else raw), "lfs" or "raw"."""
     if source == "auto":
-        source = "lfs" if all((SPLITS_DIR / f"{s}.zip").exists() and not _is_lfs_pointer(SPLITS_DIR / f"{s}.zip")
-                              for s in splits) else "raw"
+        zips = [SPLITS_DIR / f"{s}.zip" for s in splits]
+        if all(z.exists() and not _is_lfs_pointer(z) for z in zips):
+            source = "lfs"
+        elif (RAW / "benign").is_dir():
+            source = "raw"
+        else:
+            source = "lfs"  # read_lfs raises a clear "run git lfs pull" message
     if source == "lfs":
         return read_lfs(splits).sort_values("file").reset_index(drop=True)
     df = read_raw().merge(pd.read_csv(SPLIT)[["file", "split"]], on="file", how="left")

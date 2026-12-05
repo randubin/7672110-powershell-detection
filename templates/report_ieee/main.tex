@@ -1,0 +1,191 @@
+% =============================================================================
+% Course 7672110 final project report: IEEE conference template
+%
+% How to use on Overleaf:
+%   1. Overleaf -> New Project -> Upload Project -> upload this folder as a .zip
+%      (main.tex + references.bib). IEEEtran is built into Overleaf.
+%   2. Menu -> Compiler: pdfLaTeX.  Keep the IEEEtran format; do not change margins or font size.
+%   3. Share -> "Turn on link sharing" -> copy the READ-ONLY link into your submission.
+%   4. Also commit the final .tex/.bib sources and the PDF to report/ in your GitHub repo.
+%
+% Limit: 10 pages two-column, EXCLUDING references and appendices.
+% Every section below is required. Replace the guidance text (in italics) with your content.
+% =============================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\guide}[1]{\textit{\color{gray}#1}}   % delete all \guide{} text before submitting
+
+\begin{document}
+
+\title{<Your Title>: Robust Detection of Malicious PowerShell under Drift, Obfuscation and Limited Data}
+
+\author{
+\IEEEauthorblockN{First Author}
+\IEEEauthorblockA{ID 000000000\\ email@example.com}
+\and
+\IEEEauthorblockN{Second Author}
+\IEEEauthorblockA{ID 000000000\\ email@example.com}
+\and
+\IEEEauthorblockN{Third Author}
+\IEEEauthorblockA{ID 000000000\\ email@example.com}
+}
+
+\maketitle
+
+\begin{abstract}
+\guide{150--250 words. Problem, the key weakness you found (in the data and/or in prior work),
+your method, and the headline result \emph{under shift} (not only the clean test score).
+Code and models: \url{https://github.com/<you>/<repo>}.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+PowerShell, malware detection, data drift, robustness, obfuscation, limited labels
+\end{IEEEkeywords}
+
+% -----------------------------------------------------------------------------
+\section{Introduction}
+\guide{Motivation (fileless attacks, living-off-the-land), why reported accuracies of 97--99\% do
+not hold in practice, your research questions, and a bullet list of contributions.}
+
+% -----------------------------------------------------------------------------
+\section{Background: How PowerShell Works}
+\label{sec:background}
+\guide{Execution pipeline (tokenizer, parser, AST, ScriptBlock), observation points for a defender
+(AMSI, ScriptBlock logging / Event ID 4104), common obfuscation techniques (Base64 and
+\texttt{-EncodedCommand}, \texttt{Invoke-Expression}, string/token/AST obfuscation, variable renaming)
+and typical malicious behaviours \cite{bohannon2017revoke,li2024powerpeeler}.}
+
+% -----------------------------------------------------------------------------
+\section{Data Exploration}
+\label{sec:data}
+We use the PowerShell Malware Dataset \cite{meher2025dataset} with the course's official
+train/validation/test split \cite{course7672110starter}.
+\guide{Class statistics, length/entropy/token distributions, duplicates and data quality,
+obfuscation layers per class, and above all: shortcuts and leakage. Show what a trivial rule or a
+single feature achieves. Discuss what the label actually encodes.}
+
+\begin{table}[t]
+\centering
+\caption{Dataset after cleaning (official split).}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Split & Benign & Malicious & Total \\
+\midrule
+Train & 1609 & 1582 & 3191 \\
+Validation & 345 & 339 & 684 \\
+Test & 345 & 339 & 684 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox[c][3cm][c]{0.9\columnwidth}{\centering\guide{Replace with
+\texttt{\textbackslash includegraphics[width=\textbackslash columnwidth]\{figures/...\}}}}}
+\caption{Example figure: script length per class (log scale).}
+\label{fig:length}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Literature Review}
+\label{sec:related}
+\guide{Three detection papers, e.g.\ \cite{hendler2018detecting,hendler2020amsi,fang2021hybrid},
+at least one from 2021 or later. For each: threat model and input, data and labelling,
+representation and model, evaluation and reported results. End with a comparison table.}
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of the reviewed papers.}
+\label{tab:related}
+\begin{tabular}{lllllll}
+\toprule
+Paper & Input & Representation & Model & Data & Handles obfuscation & Handles drift \\
+\midrule
+\cite{hendler2018detecting} & & & & & & \\
+\cite{hendler2020amsi} & & & & & & \\
+\cite{fang2021hybrid} & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% -----------------------------------------------------------------------------
+\section{Critical Analysis and Reproduction}
+\label{sec:critique}
+\guide{Evidence-based critique per paper: label validity, source bias, random vs.\ source/time
+split, train/test duplicates, FPR at realistic base rates, robustness to unseen obfuscation,
+drift, label efficiency, reproducibility. Then report your reproduction of at least one method
+on the course dataset, compared with the course baseline.}
+
+% -----------------------------------------------------------------------------
+\section{Proposed Method}
+\label{sec:method}
+\guide{Which weaknesses you chose to address and why. Then the method, with one subsection per
+course pillar. Each design choice should map to a weakness identified above.}
+
+\subsection{Handling Data Drift}
+\guide{Drift scenarios, drift detection (e.g.\ MMD, KS, classifier two-sample test), adaptation.}
+
+\subsection{Robustness}
+\guide{Obfuscation-invariant representation, semantics-preserving test transformations,
+calibration, abstention.}
+
+\subsection{Limited and Missing Data}
+\guide{Label-efficient learning (semi-supervised, active learning, pre-training) and robustness to
+truncated or partial scripts.}
+
+% -----------------------------------------------------------------------------
+\section{Experiments and Results}
+\label{sec:results}
+\guide{Setup (seeds, hyper-parameter selection on validation only, hardware). Main table: one row
+per model (baseline, reproduced paper, ours), one column per scenario. Report mean $\pm$ 95\% CI
+over $\geq 5$ seeds. Then ablation, learning curves, and error analysis.}
+
+\begin{table*}[t]
+\centering
+\caption{Main results on the official test split and shift scenarios (mean $\pm$ 95\% CI over 5 seeds).
+TPR@1\% = true-positive rate at 1\% false-positive rate.}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c}{Clean test} & Drift 1 & Drift 2 & Obfuscated & Truncated \\
+\cmidrule(lr){2-3}
+ & F1 & TPR@1\% & F1 & F1 & F1 & F1 \\
+\midrule
+Course baseline (TF-IDF + LR) & 0.986 & & & & & \\
+Reproduced: \cite{hendler2018detecting} & & & & & & \\
+\textbf{Ours} & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% -----------------------------------------------------------------------------
+\section{Discussion and Limitations}
+\guide{What worked and why, negative results, threats to validity, ethical and safety considerations.}
+
+\section{Conclusion}
+\guide{One paragraph.}
+
+\section*{Reproducibility and Use of AI Tools}
+\guide{Repository URL and final commit hash. State which AI tools you used and for which tasks.}
+
+% -----------------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% Appendices (not counted in the page limit)
+\appendices
+\section{Additional Results}
+\guide{Optional.}
+
+\end{document}

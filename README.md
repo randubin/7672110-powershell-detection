@@ -1,6 +1,6 @@
 # 7672110 — Final Project: Robust Detection of Malicious PowerShell
 
-פרויקט מסכם בקורס 7672110 (50% מהציון). ההנחיות המלאות: [docs/assignment.docx](docs/assignment.docx).
+פרויקט מסכם בקורס 7672110 (50% מהציון). ההנחיות המלאות: [docs/assignment.pdf](docs/assignment.pdf) (גרסת Word: [docs/assignment.docx](docs/assignment.docx)).
 
 **הגשה:** 31.12.2026 בשעה 23:00 · **הצגות:** 3.1.2027
 
@@ -41,7 +41,7 @@ into `data/raw/`; then use `load_dataset(source="raw")`. Both sources give ident
 
 | Path | Content |
 |---|---|
-| `docs/assignment.docx` | The assignment (Hebrew): requirements, deliverables, grading |
+| `docs/assignment.pdf` | **The assignment** (Hebrew): requirements, deliverables, grading (also `.docx`) |
 | `data/splits/{train,val,test}.zip` | **The data** (Git LFS, password `infected`): `<split>/{benign,malicious}/*.ps1` |
 | `scripts/download_data.py` | Fallback: downloads and verifies the upstream raw dataset |
 | `scripts/check_dataset.py` | Verifies every sample (file + SHA-256) against the official split |
